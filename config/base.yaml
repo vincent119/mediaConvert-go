@@ -1,0 +1,59 @@
+AwsConfig:
+  uat:
+    S3BucketSource: "dash-media-download"
+    S3BucketDestination: "uat-dash-media-bucket"
+  prod:
+    S3BucketSource: "dash-media-download"
+    S3BucketDestination: "dash-media-bucket"
+
+MediaConvert:
+  Region: "ap-northeast-2"
+
+Languages:
+  eng:
+    selector: "Captions Selector ENG"
+    isoCode: "ENG"
+    extra: ""
+    description: "English"
+    filePattern: "%s/%s_eng.vtt"
+    s3FolderName: "eng"
+
+  tgl:
+    selector: "Captions Selector TGL"
+    isoCode: "TGL"
+    extra: ""
+    description: "Tagalog"
+    filePattern: "%s/%s_tgl.vtt"
+    s3FolderName: "tgl"
+
+  zh-Hans:
+    selector: "Captions Selector ZH-HANS"
+    isoCode: "ZHO"
+    extra: ""
+    description: "Simplified Chinese"
+    filePattern: "%s/%s_zh-Hans.vtt"
+    s3FolderName: "zh-Hans"
+
+  zh-Hant:
+    selector: "Captions Selector ZH-HANT"
+    isoCode: ""
+    extra: "zh-Hant"
+    description: "Traditional Chinese"
+    filePattern: "%s/%s_zh-Hant.vtt"
+    s3FolderName: "zh-Hant"
+
+  vie:
+    selector: "Captions Selector VIE"
+    isoCode: ""
+    extra: "vie"
+    description: "Vietnamese"
+    filePattern: "%s/%s_vie.vtt"
+    s3FolderName: "vie"
+
+  ind:
+    selector: ""
+    isoCode: ""
+    extra: "ind"
+    description: "Indonesian"
+    filePattern: "%s/%s_ind.vtt"
+    s3FolderName: "ind"

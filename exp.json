@@ -1,0 +1,339 @@
+{
+  "Queue": "arn:aws:mediaconvert:ap-northeast-2:984585206207:queues/Default",
+  "UserMetadata": {},
+  "Role": "arn:aws:iam::984585206207:role/service-role/MediaConvert_Default_Role",
+  "Settings": {
+    "TimecodeConfig": {
+      "Source": "ZEROBASED"
+    },
+    "OutputGroups": [
+      {
+        "Name": "Apple HLS",
+        "Outputs": [
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "VideoDescription": {
+              "Width": 720,
+              "Height": 1280,
+              "CodecSettings": {
+                "Codec": "H_264",
+                "H264Settings": {
+                  "FramerateDenominator": 1,
+                  "GopClosedCadence": 1,
+                  "GopSize": 2,
+                  "Slices": 1,
+                  "MaxBitrate": 1200000,
+                  "EntropyEncoding": "CABAC",
+                  "FramerateControl": "SPECIFIED",
+                  "RateControlMode": "QVBR",
+                  "FramerateNumerator": 25,
+                  "MinIInterval": 1,
+                  "AdaptiveQuantization": "HIGH",
+                  "SceneChangeDetect": "TRANSITION_DETECTION",
+                  "QualityTuningLevel": "SINGLE_PASS_HQ",
+                  "GopSizeUnits": "SECONDS",
+                  "NumberBFramesBetweenReferenceFrames": 3
+                }
+              }
+            },
+            "AudioDescriptions": [
+              {
+                "AudioSourceName": "Audio Selector 1",
+                "CodecSettings": {
+                  "Codec": "AAC",
+                  "AacSettings": {
+                    "Bitrate": 160000,
+                    "CodingMode": "CODING_MODE_2_0",
+                    "SampleRate": 48000
+                  }
+                }
+              }
+            ],
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_1080p"
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "VideoDescription": {
+              "Width": 540,
+              "Height": 960,
+              "CodecSettings": {
+                "Codec": "H_264",
+                "H264Settings": {
+                  "FramerateDenominator": 1,
+                  "GopClosedCadence": 1,
+                  "GopSize": 2,
+                  "MaxBitrate": 2000000,
+                  "RateControlMode": "QVBR",
+                  "FramerateNumerator": 25,
+                  "MinIInterval": 1,
+                  "SceneChangeDetect": "TRANSITION_DETECTION",
+                  "QualityTuningLevel": "SINGLE_PASS",
+                  "GopSizeUnits": "SECONDS"
+                }
+              }
+            },
+            "AudioDescriptions": [
+              {
+                "AudioSourceName": "Audio Selector 1",
+                "CodecSettings": {
+                  "Codec": "AAC",
+                  "AacSettings": {
+                    "Bitrate": 128000,
+                    "CodingMode": "CODING_MODE_2_0",
+                    "SampleRate": 48000
+                  }
+                }
+              }
+            ],
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_720p"
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "VideoDescription": {
+              "Width": 480,
+              "Height": 854,
+              "CodecSettings": {
+                "Codec": "H_264",
+                "H264Settings": {
+                  "FramerateDenominator": 1,
+                  "GopClosedCadence": 1,
+                  "GopSize": 2,
+                  "MaxBitrate": 1200000,
+                  "RateControlMode": "QVBR",
+                  "FramerateNumerator": 25,
+                  "MinIInterval": 1,
+                  "SceneChangeDetect": "TRANSITION_DETECTION",
+                  "QualityTuningLevel": "SINGLE_PASS",
+                  "GopSizeUnits": "SECONDS"
+                }
+              }
+            },
+            "AudioDescriptions": [
+              {
+                "AudioSourceName": "Audio Selector 1",
+                "CodecSettings": {
+                  "Codec": "AAC",
+                  "AacSettings": {
+                    "Bitrate": 128000,
+                    "CodingMode": "CODING_MODE_2_0",
+                    "SampleRate": 48000
+                  }
+                }
+              }
+            ],
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_480"
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_ENG",
+            "CaptionDescriptions": [
+              {
+                "CaptionSelectorName": "Captions Selector 1",
+                "DestinationSettings": {
+                  "DestinationType": "WEBVTT",
+                  "WebvttDestinationSettings": {
+                    "StylePassthrough": "ENABLED",
+                    "Accessibility": "ENABLED"
+                  }
+                },
+                "LanguageCode": "ENG",
+                "LanguageDescription": "English"
+              }
+            ]
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_tl-PH",
+            "CaptionDescriptions": [
+              {
+                "CaptionSelectorName": "Captions Selector 2",
+                "DestinationSettings": {
+                  "DestinationType": "WEBVTT",
+                  "WebvttDestinationSettings": {
+                    "StylePassthrough": "ENABLED",
+                    "Accessibility": "ENABLED"
+                  }
+                },
+                "LanguageCode": "TGL",
+                "LanguageDescription": "Philippines"
+              }
+            ]
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_zh_Hans",
+            "CaptionDescriptions": [
+              {
+                "CaptionSelectorName": "Captions Selector 3",
+                "DestinationSettings": {
+                  "DestinationType": "WEBVTT",
+                  "WebvttDestinationSettings": {
+                    "StylePassthrough": "ENABLED",
+                    "Accessibility": "ENABLED"
+                  }
+                },
+                "LanguageCode": "ZHO",
+                "LanguageDescription": "Simplified Chinese"
+              }
+            ]
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_zh-Hant",
+            "CaptionDescriptions": [
+              {
+                "CaptionSelectorName": "Captions Selector 4",
+                "DestinationSettings": {
+                  "DestinationType": "WEBVTT",
+                  "WebvttDestinationSettings": {
+                    "StylePassthrough": "ENABLED",
+                    "Accessibility": "ENABLED"
+                  }
+                },
+                "CustomLanguageCode": "zh-Hant",
+                "LanguageDescription": "Traditional Chinese"
+              }
+            ]
+          },
+          {
+            "ContainerSettings": {
+              "Container": "M3U8",
+              "M3u8Settings": {}
+            },
+            "OutputSettings": {
+              "HlsSettings": {}
+            },
+            "NameModifier": "_vie",
+            "CaptionDescriptions": [
+              {
+                "CaptionSelectorName": "Captions Selector 5",
+                "DestinationSettings": {
+                  "DestinationType": "WEBVTT",
+                  "WebvttDestinationSettings": {
+                    "StylePassthrough": "ENABLED",
+                    "Accessibility": "ENABLED"
+                  }
+                },
+                "CustomLanguageCode": "vie",
+                "LanguageDescription": "Vietnamese"
+              }
+            ]
+          }
+        ],
+        "OutputGroupSettings": {
+          "Type": "HLS_GROUP_SETTINGS",
+          "HlsGroupSettings": {
+            "SegmentLength": 5,
+            "SegmentLengthControl": "EXACT",
+            "Destination": "s3://uat-dash-media-bucket/hls/99999/1/1",
+            "MinSegmentLength": 0,
+            "SegmentControl": "SEGMENTED_FILES"
+          }
+        }
+      }
+    ],
+    "FollowSource": 1,
+    "Inputs": [
+      {
+        "AudioSelectors": {
+          "Audio Selector 1": {
+            "DefaultSelection": "DEFAULT"
+          }
+        },
+        "VideoSelector": {},
+        "TimecodeSource": "ZEROBASED",
+        "CaptionSelectors": {
+          "Captions Selector 1": {
+            "SourceSettings": {
+              "SourceType": "WEBVTT",
+              "FileSourceSettings": {
+                "SourceFile": "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/英语字幕文件/The_Eternal_Dragon_Emperor_001.en_US.vtt"
+              }
+            }
+          },
+          "Captions Selector 2": {
+            "SourceSettings": {
+              "SourceType": "WEBVTT",
+              "FileSourceSettings": {
+                "SourceFile": "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/菲律宾语字幕文件/001.vtt"
+              }
+            }
+          },
+          "Captions Selector 3": {
+            "SourceSettings": {
+              "SourceType": "WEBVTT",
+              "FileSourceSettings": {
+                "SourceFile": "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/zh-Hans/1_zh-Hans.vtt"
+              }
+            }
+          },
+          "Captions Selector 4": {
+            "SourceSettings": {
+              "SourceType": "WEBVTT",
+              "FileSourceSettings": {
+                "SourceFile": "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/zh-Hant/1_zh-Hant.vtt"
+              }
+            }
+          },
+          "Captions Selector 5": {
+            "SourceSettings": {
+              "SourceType": "WEBVTT",
+              "FileSourceSettings": {
+                "SourceFile": "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/vie/1_vie.vtt"
+              }
+            }
+          }
+        },
+        "FileInput": "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/中文视频-无字幕版/1.mp4"
+      }
+    ]
+  },
+  "BillingTagsSource": "JOB",
+  "AccelerationSettings": {
+    "Mode": "DISABLED"
+  },
+  "StatusUpdateInterval": "SECONDS_60",
+  "Priority": 0
+}

@@ -1,0 +1,188 @@
+MediaConvertConf:
+  Queue: "arn:aws:mediaconvert:ap-northeast-2:984585206207:queues/Default"
+  Role: "arn:aws:iam::984585206207:role/service-role/MediaConvert_Default_Role"
+  UserMetadata: {}
+  Settings:
+    TimecodeConfig:
+      Source: "ZEROBASED"
+    FollowSource: 1
+    OutputGroups:
+      - Name: "Apple HLS"
+        OutputGroupSettings:
+          Type: "HLS_GROUP_SETTINGS"
+          HlsGroupSettings:
+            SegmentLength: 5
+            SegmentLengthControl: "EXACT"
+            Destination: "s3://prod-bucket/path/hls/10000/1"
+            MinSegmentLength: 1
+            SegmentControl: "SEGMENTED_FILES"
+        Outputs:
+          - ContainerSettings:
+              Container: "M3U8"
+              M3u8Settings: {}
+            VideoDescription:
+              Width: 720
+              Height: 1280
+              VideoPreprocessors:
+                ImageInserter:
+                  InsertableImages:
+                    - Duration: 0
+                      FadeIn: 0
+                      FadeOut: 0
+                      Height: 40
+                      ImageInserterInput: "s3://dash-media-download/Image_archive/Dashflix_logo/Dashflix_logo_200_40.png"
+                      Layer: 0
+                      Opacity: 100
+                      Width: 200
+                      ImageX: 510
+                      ImageY: 20
+              CodecSettings:
+                Codec: "H_264"
+                H264Settings:
+                  FramerateDenominator: 1
+                  GopClosedCadence: 1
+                  GopSize: 2
+                  Slices: 1
+                  MaxBitrate: 3000000
+                  EntropyEncoding: "CABAC"
+                  FramerateControl: "SPECIFIED"
+                  RateControlMode: "QVBR"
+                  QvbrSettings:
+                    QvbrQualityLevel: 8
+                  FramerateNumerator: 25
+                  MinIInterval: 1
+                  AdaptiveQuantization: "HIGH"
+                  SceneChangeDetect: "TRANSITION_DETECTION"
+                  QualityTuningLevel: "MULTI_PASS_HQ"
+                  GopSizeUnits: "SECONDS"
+                  NumberBFramesBetweenReferenceFrames: 3
+            AudioDescriptions:
+              - AudioSourceName: "Audio Selector 1"
+                CodecSettings:
+                  Codec: "AAC"
+                  AacSettings:
+                    Bitrate: 160000
+                    CodingMode: "CODING_MODE_2_0"
+                    SampleRate: 48000
+            OutputSettings:
+              HlsSettings: {}
+            NameModifier: "_1080p"
+          - ContainerSettings:
+              Container: "M3U8"
+              M3u8Settings: {}
+            VideoDescription:
+              Width: 540
+              Height: 960
+              VideoPreprocessors:
+                ImageInserter:
+                  InsertableImages:
+                    - Duration: 0
+                      FadeIn: 0
+                      FadeOut: 0
+                      Height: 32
+                      ImageInserterInput: "s3://dash-media-download/Image_archive/Dashflix_logo/Dashflix_logo_160_32.png"
+                      Layer: 0
+                      Opacity: 100
+                      Width: 160
+                      ImageX: 370
+                      ImageY: 20
+              CodecSettings:
+                Codec: "H_264"
+                H264Settings:
+                  FramerateDenominator: 1
+                  GopClosedCadence: 1
+                  GopSize: 6
+                  Slices: 1
+                  MaxBitrate: 2000000
+                  EntropyEncoding: "CABAC"
+                  FramerateControl: "SPECIFIED"
+                  RateControlMode: "QVBR"
+                  QvbrSettings:
+                    QvbrQualityLevel: 8
+                  FramerateNumerator: 25
+                  MinIInterval: 1
+                  AdaptiveQuantization: "HIGH"
+                  SceneChangeDetect: "DISABLED"
+                  QualityTuningLevel: "MULTI_PASS_HQ"
+                  GopSizeUnits: "SECONDS"
+                  NumberBFramesBetweenReferenceFrames: 3
+            AudioDescriptions:
+              - AudioSourceName: "Audio Selector 1"
+                CodecSettings:
+                  Codec: "AAC"
+                  AacSettings:
+                    Bitrate: 128000
+                    CodingMode: "CODING_MODE_2_0"
+                    SampleRate: 48000
+            OutputSettings:
+              HlsSettings: {}
+            NameModifier: "_720p"
+          - ContainerSettings:
+              Container: "M3U8"
+              M3u8Settings: {}
+            VideoDescription:
+              Width: 480
+              Height: 854
+              VideoPreprocessors:
+                ImageInserter:
+                  InsertableImages:
+                    - Duration: 0
+                      FadeIn: 0
+                      FadeOut: 0
+                      Height: 28
+                      ImageInserterInput: "s3://dash-media-download/Image_archive/Dashflix_logo/Dashflix_logo_140_28.png"
+                      Layer: 0
+                      Opacity: 100
+                      Width: 140
+                      ImageX: 330
+                      ImageY: 15
+              CodecSettings:
+                Codec: "H_264"
+                H264Settings:
+                  FramerateDenominator: 1
+                  GopClosedCadence: 1
+                  GopSize: 6
+                  Slices: 1
+                  MaxBitrate: 1200000
+                  EntropyEncoding: "CABAC"
+                  FramerateControl: "SPECIFIED"
+                  RateControlMode: "QVBR"
+                  QvbrSettings:
+                    QvbrQualityLevel: 8
+                  FramerateNumerator: 25
+                  MinIInterval: 1
+                  AdaptiveQuantization: "HIGH"
+                  SceneChangeDetect: "DISABLED"
+                  QualityTuningLevel: "MULTI_PASS_HQ"
+                  GopSizeUnits: "SECONDS"
+                  NumberBFramesBetweenReferenceFrames: 3
+            AudioDescriptions:
+              - AudioSourceName: "Audio Selector 1"
+                CodecSettings:
+                  Codec: "AAC"
+                  AacSettings:
+                    Bitrate: 128000
+                    CodingMode: "CODING_MODE_2_0"
+                    SampleRate: 48000
+            OutputSettings:
+              HlsSettings: {}
+            NameModifier: "_480p"
+
+    Inputs:
+      - AudioSelectors:
+          Audio Selector 1:
+            DefaultSelection: "DEFAULT"
+        VideoSelector: {}
+        TimecodeSource: "ZEROBASED"
+        CaptionSelectors:
+          Captions Selector 3:
+            SourceSettings:
+              SourceType: "WEBVTT"
+              FileSourceSettings:
+                SourceFile: "s3://your-bucket/zh-Hans/1_zh-Hans.vtt"
+        FileInput: "s3://dash-media-download/2025-03-06_001/B012-龙王令之万古龙帝/中文视频-无字幕版/1.mp4"
+  BillingTagsSource: "JOB"
+  AccelerationSettings:
+    Mode: "DISABLED"
+  StatusUpdateInterval: "SECONDS_60"
+  Priority: 0
